@@ -5,6 +5,7 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
 ## Contents
 
 - `models.json` — custom model registry. Overlay on top of pi's bundled catalog to expose local models.
+- `mcp.json` — MCP servers (chrome-devtools MCP, attached to a local Chrome debugging port).
 
 ## Setup
 
@@ -15,7 +16,13 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
    cp models.json ~/.pi/agent/models.json
    ```
 
-3. Start pi and select a model with `/model`. No credentials are needed for the models below; they speak a local OpenAI-compatible API.
+3. Copy `mcp.json` into the agent directory:
+
+   ```sh
+   cp mcp.json ~/.pi/agent/mcp.json
+   ```
+
+4. Start Chrome with a debugging endpoint (`chrome.exe --remote-debugging-port=7839`), then start pi and select a model with `/model`. No credentials are needed for the models below; they speak a local OpenAI-compatible API.
 
 ## Models
 
