@@ -6,6 +6,10 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
 
 - `models.json` — custom model registry. Overlay on top of pi's bundled catalog to expose local models.
 - `mcp.json` — MCP servers (chrome-devtools MCP, attached to a local Chrome debugging port).
+- `extensions/` — pi extensions:
+  - `claude-code-prompt.ts` — ports the Claude Code system prompt into pi (permission guard included). Config via env vars: `PI_CC_PROMPT=0` disables sections, `PI_CC_GUARD=0|strict` tunes the permission guard.
+  - `tf-context-clamp.ts` — keeps pi's reply budget inside a local server's context window (uses the server's `/tokenize`). Config via env vars: `PI_TF_CLAMP_PROVIDERS` (default `dgx-spark-sg-lang`), `PI_TF_CLAMP=0` (off), `PI_TF_CLAMP_LOG=<file>`, `PI_TF_CLAMP_CHECK_ALL=1`.
+  - `subagent/config.json` — subagent limits (`timeoutMs`, `globalConcurrencyLimit`).
 
 ## Setup
 
@@ -22,7 +26,13 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
    cp mcp.json ~/.pi/agent/mcp.json
    ```
 
-4. Start Chrome with a debugging endpoint (`chrome.exe --remote-debugging-port=7839`), then start pi and select a model with `/model`. No credentials are needed for the models below; they speak a local OpenAI-compatible API.
+4. Copy the extensions into the agent directory:
+
+   ```sh
+   cp -r extensions ~/.pi/agent/extensions
+   ```
+
+5. Start Chrome with a debugging endpoint (`chrome.exe --remote-debugging-port=7839`), then start pi and select a model with `/model`. No credentials are needed for the models below; they speak a local OpenAI-compatible API.
 
 ## Models
 
