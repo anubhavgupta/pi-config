@@ -1,13 +1,84 @@
 {
   "providers": {
     "dgx-spark-sg-lang": {
-      "baseUrl": "http://192.168.1.30:8888/v1",
+      "baseUrl": "http://localhost:8888/v1",
       "api": "openai-completions",
       "apiKey": "none",
       "models": [
         {
+          "id": "Qwen4-35B-A3B",
+          "name": "Qwen4 35B A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 131072,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "xhigh"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": true,
+            "supportsMidConvoSystemMessages": true,
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
+        },
+        {
+          "id": "Qwen4-35B-A3B-1m",
+          "name": "Qwen4 35B A3B 1M",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 256000,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "xhigh"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": true,
+            "supportsMidConvoSystemMessages": true,
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
+        },
+        {
           "id": "qwen3.8-27b-sglang",
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 262144,
           "maxTokens": 120000,
           "reasoning": true,
@@ -24,15 +95,23 @@
             "supportsReasoningEffort": false,
             "supportsDeveloperRole": false,
             "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" },
-              "reasoning_effort": { "$var": "thinking.effort", "omitWhenOff": true }
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
             }
           }
         },
         {
           "id": "Qwen3.8-Flash-Next",
           "name": "Qwen3.8 Flash Next",
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 262144,
           "maxTokens": 120000,
           "reasoning": true,
@@ -40,7 +119,7 @@
             "minimal": "low",
             "low": "low",
             "medium": "medium",
-            "high": "xhigh",
+            "high": "medium",
             "xhigh": "xhigh",
             "max": "xhigh"
           },
@@ -49,15 +128,24 @@
             "supportsReasoningEffort": false,
             "supportsDeveloperRole": false,
             "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" },
-              "reasoning_effort": { "$var": "thinking.effort", "omitWhenOff": true }
-            }
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            },
+            "supportsMidConvoSystemMessages": true
           }
         },
         {
           "id": "qwen3.6-35b-sglang",
           "name": "Qwen3.6 35B",
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 262144,
           "maxTokens": 120000,
           "reasoning": true,
@@ -66,14 +154,19 @@
             "supportsReasoningEffort": false,
             "supportsDeveloperRole": false,
             "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" }
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              }
             }
           }
         },
         {
           "id": "ornith-1.5-35b-a3b-sglang",
           "name": "Ornith 1.5 35B A3B",
-          "input": ["text", "image"],
+          "input": [
+            "text",
+            "image"
+          ],
           "contextWindow": 262144,
           "maxTokens": 120000,
           "reasoning": true,
@@ -82,7 +175,32 @@
             "supportsReasoningEffort": false,
             "supportsDeveloperRole": false,
             "chatTemplateKwargs": {
-              "enable_thinking": { "$var": "thinking.enabled" }
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "add_vision_id": true
+            }
+          }
+        },
+        {
+          "id": "ornith-122b",
+          "name": "Ornith 122B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 120000,
+          "reasoning": true,
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": false,
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "add_vision_id": true
             }
           }
         }
