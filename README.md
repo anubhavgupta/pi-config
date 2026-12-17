@@ -10,6 +10,7 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
   - `claude-code-prompt.ts` — ports the Claude Code system prompt into pi (permission guard included). Config via env vars: `PI_CC_PROMPT=0` disables sections, `PI_CC_GUARD=0|strict` tunes the permission guard.
   - `tf-context-clamp.ts` — keeps pi's reply budget inside a local server's context window (uses the server's `/tokenize`). Config via env vars: `PI_TF_CLAMP_PROVIDERS` (default `dgx-spark-sg-lang`), `PI_TF_CLAMP=0` (off), `PI_TF_CLAMP_LOG=<file>`, `PI_TF_CLAMP_CHECK_ALL=1`.
   - `subagent/config.json` — subagent limits (`timeoutMs`, `globalConcurrencyLimit`).
+  - `swarm/index.ts` — spawn N child pi agents in parallel (in-process or subprocess) with `swarm_spawn` / `swarm_status` / `swarm_wait` / `swarm_cancel` tools, a stuck-watchdog, and a `/swarm` status command.
 
 ## Setup
 
@@ -61,7 +62,22 @@ Extensions are auto-discovered in `~/.pi/agent/extensions/` — drop the file ba
 ```sh
 cp extensions/claude-code-prompt.ts ~/.pi/agent/extensions/
 cp extensions/tf-context-clamp.ts ~/.pi/agent/extensions/
+mkdir -p ~/.pi/agent/extensions/swarm
+cp extensions/swarm/index.ts ~/.pi/agent/extensions/swarm/
 ```
+
+The `swarm` extension imports `typebox` and `@earendil-works/pi-ai` / `pi-coding-agent`, which resolve to pi's own install. If they aren't found, symlink them next to the extension:
+
+```sh
+cd ~/.pi/agent/extensions/swarm
+mkdir -p node_modules/@earendil-works
+PI_NODE_MODULES=$(dirname $(dirname $(readlink -f $(which pi))))/node_modules
+ln -s "$PI_NODE_MODULES/typebox" node_modules/typebox
+ln -s "$PI_NODE_MODULES/@earendil-works/pi-ai" node_modules/@earendil-works/pi-ai
+ln -s "$PI_NODE_MODULES/@earendil-works/pi-coding-agent" node_modules/@earendil-works/pi-coding-agent
+```
+
+No env vars — swarm settings (concurrency, stuck/timeout windows) are passed per task to `swarm_spawn`.
 
 Per-extension config is env-var only (set before starting pi):
 
