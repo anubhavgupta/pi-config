@@ -203,6 +203,78 @@
               "add_vision_id": true
             }
           }
+        },
+        {
+          "id": "Mistral-5-Nano-Preview",
+          "name": "Mistral 5 Nano Preview",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 120000,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "max",
+            "max": "max"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsStore": false,
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": false,
+            "supportsMidConvoSystemMessages": false,
+            "maxTokensField": "max_tokens",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
+        },
+        {
+          "id": "Mistral-5-Nano-Preview-1M",
+          "name": "Mistral 5 Nano Preview 1M",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 256000,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "max",
+            "max": "max"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsStore": false,
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": false,
+            "supportsMidConvoSystemMessages": false,
+            "maxTokensField": "max_tokens",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
         }
       ]
     }
