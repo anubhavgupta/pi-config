@@ -275,6 +275,41 @@
               }
             }
           }
+        },
+        {
+          "id": "DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw",
+          "name": "DeepSeek V4.1 Flash 1214 (1.55bpw)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 131072,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsStore": false,
+            "supportsReasoningEffort": false,
+            "supportsDeveloperRole": false,
+            "maxTokensField": "max_tokens",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
         }
       ]
     }
