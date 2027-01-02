@@ -8,7 +8,6 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
 - `mcp.json` — MCP servers (chrome-devtools MCP, attached to a local Chrome debugging port).
 - `extensions/` — pi extensions:
   - `tf-context-clamp.ts` — keeps pi's reply budget inside a local server's context window (uses the server's `/tokenize`). Config via env vars: `PI_TF_CLAMP_PROVIDERS` (default `dgx-spark-sg-lang`), `PI_TF_CLAMP=0` (off), `PI_TF_CLAMP_LOG=<file>`, `PI_TF_CLAMP_CHECK_ALL=1`.
-  - `subagent/config.json` — subagent limits (`timeoutMs`, `globalConcurrencyLimit`).
   - `swarm/index.ts` — spawn N child pi agents in parallel (in-process or subprocess) with `swarm_spawn` / `swarm_status` / `swarm_wait` / `swarm_cancel` tools, a stuck-watchdog, and a `/swarm` status command.
 
 ## Setup
@@ -102,17 +101,6 @@ Then register it in `~/.pi/agent/settings.json`:
     "npm:@juicesharp/rpiv-todo"
   ]
 }
-```
-
-### Subagent (pi-subagents)
-
-`extensions/subagent/config.json` configures the `pi-subagents` extension, which is installed as an npm package, not as a bare file. To restore:
-
-```sh
-cd ~/.pi/agent/npm
-npm install pi-subagents
-mkdir -p ~/.pi/agent/extensions/subagent
-cp extensions/subagent/config.json ~/.pi/agent/extensions/subagent/
 ```
 
 Other npm packages in use there (optional): `pi-context-view`, `@wierdbytes/pi-video-mention`.
