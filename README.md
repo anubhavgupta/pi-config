@@ -7,7 +7,6 @@ My configuration for the [pi coding agent](https://github.com/earendil-works/pi)
 - `models.json` — custom model registry. Overlay on top of pi's bundled catalog to expose local models.
 - `mcp.json` — MCP servers (chrome-devtools MCP, attached to a local Chrome debugging port).
 - `extensions/` — pi extensions:
-  - `claude-code-prompt.ts` — ports the Claude Code system prompt into pi (permission guard included). Config via env vars: `PI_CC_PROMPT=0` disables sections, `PI_CC_GUARD=0|strict` tunes the permission guard.
   - `tf-context-clamp.ts` — keeps pi's reply budget inside a local server's context window (uses the server's `/tokenize`). Config via env vars: `PI_TF_CLAMP_PROVIDERS` (default `dgx-spark-sg-lang`), `PI_TF_CLAMP=0` (off), `PI_TF_CLAMP_LOG=<file>`, `PI_TF_CLAMP_CHECK_ALL=1`.
   - `subagent/config.json` — subagent limits (`timeoutMs`, `globalConcurrencyLimit`).
   - `swarm/index.ts` — spawn N child pi agents in parallel (in-process or subprocess) with `swarm_spawn` / `swarm_status` / `swarm_wait` / `swarm_cancel` tools, a stuck-watchdog, and a `/swarm` status command.
@@ -60,7 +59,6 @@ Chrome must be running with `--remote-debugging-port=7839` for the tools to conn
 Extensions are auto-discovered in `~/.pi/agent/extensions/` — drop the file back and it loads:
 
 ```sh
-cp extensions/claude-code-prompt.ts ~/.pi/agent/extensions/
 cp extensions/tf-context-clamp.ts ~/.pi/agent/extensions/
 mkdir -p ~/.pi/agent/extensions/swarm
 cp extensions/swarm/index.ts ~/.pi/agent/extensions/swarm/
@@ -83,10 +81,28 @@ Per-extension config is env-var only (set before starting pi):
 
 | Extension | Env vars | Defaults |
 |---|---|---|
-| `claude-code-prompt.ts` | `PI_CC_PROMPT=0` disables prompt sections; `PI_CC_GUARD=0` disables the permission guard, `PI_CC_GUARD=strict` also confirms every non-read-only bash command and file write | guard on, prompt on |
 | `tf-context-clamp.ts` | `PI_TF_CLAMP_PROVIDERS` (comma list), `PI_TF_CLAMP=0` (off), `PI_TF_CLAMP_LOG=<file>`, `PI_TF_CLAMP_CHECK_ALL=1` | providers: `dgx-spark-sg-lang` |
 
 Verify with `/extensions`-style inspection or `pi -e ./extensions/tf-context-clamp.ts` for a quick test run.
+
+### Todo (@juicesharp/rpiv-todo)
+
+`@juicesharp/rpiv-todo` is an npm package extension (a todo list for the model, rendered as a live overlay that survives `/reload` and compaction), not a bare file. To install:
+
+```sh
+cd ~/.pi/agent/npm
+npm install @juicesharp/rpiv-todo
+```
+
+Then register it in `~/.pi/agent/settings.json`:
+
+```json
+{
+  "packages": [
+    "npm:@juicesharp/rpiv-todo"
+  ]
+}
+```
 
 ### Subagent (pi-subagents)
 
